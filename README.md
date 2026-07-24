@@ -9,6 +9,70 @@ LeadDesk Mini is a full-stack SaaS CRM application designed for capturing, organ
 - **Task Credit**: [Built for Digital Heroes Training Task](https://digitalheroesco.com)
 - **Local Application URL**: `http://localhost:5173`
 - **Backend API URL**: `http://localhost:5000`
+- **Public GitHub Repository**: [https://github.com/preetiparihar82/LeadDesk-Mini.git](https://github.com/preetiparihar82/LeadDesk-Mini.git)
+
+---
+
+## 🚀 Commands to Run Backend & Frontend
+
+Follow these step-by-step commands to run both the backend server and frontend client locally:
+
+### Prerequisites
+- Node.js (v18 or higher)
+- NPM (v9 or higher)
+
+---
+
+### Step 1: Start Backend API Server
+
+Open a terminal window and execute:
+
+```bash
+# Navigate to the server folder
+cd server
+
+# Install server dependencies (Express, Sequelize, MySQL2, JWT, etc.)
+npm install
+
+# Start the backend development server
+npm run dev
+```
+
+> **Backend Status**: Server will run at `http://localhost:5000/api`.  
+> *Note: If MySQL environment variables are not provided in `.env`, the server automatically initializes an in-memory SQLite database so it works out-of-the-box with zero setup!*
+
+---
+
+### Step 2: Start Frontend Application
+
+Open a **second terminal window** and execute:
+
+```bash
+# Navigate to the client folder
+cd client
+
+# Install client dependencies (React, Vite, Tailwind CSS, Lucide React, etc.)
+npm install
+
+# Start the Vite development server
+npm run dev
+```
+
+> **Frontend Status**: Application will run at `http://localhost:5173`. Open your browser and navigate to `http://localhost:5173`.
+
+---
+
+## 🔑 Test Credentials
+
+### 1. System Administrator
+- **Email**: `admin@leaddesk.com`
+- **Password**: `adminPassword123!`
+- **Role**: `admin` (Full control over Leads Pipeline, Outbound Range Assignments, Bulk CSV Imports, Employee Management, and Password Change).
+
+### 2. Sales Employee / Representative
+- **Email**: `john.rep@leaddesk.com`
+- **Password**: `employeePassword123!`
+- **Role**: `employee` (Access restricted to assigned outbound calling prospects and updating lead statuses & call notes).
 
 ---
 
@@ -91,8 +155,26 @@ Admin
 
 ---
 
-## Test Credentials
+## API Endpoints Summary
 
-- **Default Admin Account**:
-  - **Email**: `admin@leaddesk.com`
-  - **Password**: `adminPassword123!`
+### Public Endpoints
+- `POST /api/leads` — Submit single lead inquiry (`source = 'website'`).
+
+### Authentication Endpoints
+- `POST /api/auth/login` — Authenticate Admin or Employee (sets 20-min HTTP-only cookie).
+- `GET /api/auth/me` — Verify authenticated user profile.
+- `POST /api/auth/logout` — Clear auth cookie.
+- `POST /api/auth/change-password` — Change password (Admin only).
+
+### Protected Lead & Calling Endpoints (Admin & Employee)
+- `GET /api/leads?source=website|imported` — Fetch leads & metrics.
+- `GET /api/leads/:id` — Fetch single lead.
+- `PATCH /api/leads/:id/status` — Update pipeline status (`New`, `Contacted`, `Closed`).
+- `PATCH /api/leads/:id/call-notes` — Update sales call notes & call status (`Pending Call`, `Call Answered`, `Follow Up`, `Closed Deal`, `Not Interested`).
+
+### Protected Admin-Only Endpoints
+- `PATCH /api/leads/assign` — Bulk or range lead assignment to Employees.
+- `POST /api/leads/upload` — Bulk import lead records from CSV/Excel data (`source = 'imported'`).
+- `GET /api/employees` — Fetch team member directory.
+- `POST /api/employees` — Create new Employee or Admin account.
+- `DELETE /api/employees/:id` — Delete staff account.
